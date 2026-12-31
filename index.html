@@ -1,152 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Persona Maker | Persistent Persona Conditioning</title>
-<meta name="description" content="Pick a personality and get a prompt you can paste into most AI chatbots.">
+<title>Persistent Persona Conditioning</title>
+<meta name="description" content="Keeping a character consistent across long conversations with a language model.">
 <meta name="robots" content="noindex">
 <style>
-:root{--ink:#1b1d24;--mute:#565b69;--line:#d3d7e0;--acc:#1f4e79;--tint:#eef3f8}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:26px 24px 48px}
-h1,h2,.eq{font-family:Charter,"Bitstream Charter",Georgia,serif}
-h1{font-size:30px;line-height:1.15;margin:0 0 4px}
-.lead{color:var(--mute);margin:0 0 20px;font-size:16px;max-width:62ch}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:36px;align-items:start}
-fieldset{border:0;border-top:1px solid var(--line);margin:0 0 18px;padding:0;min-width:0}
-legend{font-weight:650;padding:0 10px 0 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
-.two label{font-size:13px;color:var(--mute)}
-input[type=text],select{display:block;width:100%;margin-top:4px;height:38px;padding:0 10px;font:15px system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #a9afbd;border-radius:5px}
-.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 12px;margin-top:6px}.checks.r{grid-template-columns:1fr 1fr}
-.checks label{display:flex;align-items:center;gap:8px;min-height:30px;cursor:pointer}
-input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--acc);flex:none}
-.sl{display:grid;grid-template-columns:128px 1fr 86px;gap:14px;align-items:center;min-height:36px}
-.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-input[type=range]{width:100%;accent-color:var(--acc);height:26px;margin:0;cursor:pointer}
-aside{background:var(--tint);border-radius:8px;padding:20px 22px 22px;position:sticky;top:20px}
-aside h2{font-size:18px;margin:0 0 4px}
-.eq{font-style:italic;font-size:23px;margin:0;white-space:nowrap}
-.pw{margin-top:14px!important}.mix{font-size:17px;margin:0}.mix b{color:var(--acc);font-variant-numeric:tabular-nums}.bar{height:12px;border-radius:6px;background:#b9c9d9;margin:12px 0 20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
-button{font:600 17px system-ui,sans-serif;border-radius:6px;cursor:pointer;border:0;min-height:48px;padding:0 20px;background:var(--acc);color:#fff}
-#make{width:100%}button:hover{background:#163a5a}
-:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
-#result:focus{outline:0}#result{border-top:1px solid var(--line);margin-top:14px;padding-top:20px}#result h2{font-size:23px;margin:0 0 4px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f7f9;border:1px solid var(--line);border-radius:6px;padding:16px;font:14px/1.55 ui-monospace,Consolas,monospace;margin:12px 0}
-.about{max-width:66ch;margin-top:34px}.about h2{font-size:21px;margin:0 0 6px}.about p{margin:0 0 10px;font-size:16px}
-footer{margin-top:34px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
-#viewer{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column}
-#viewer iframe{flex:1;width:100%;border:0}#viewer p{margin:0;padding:12px 16px;color:#fff;background:#111;text-align:center;font-size:16px}#viewer button{border-radius:0;background:#111}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:10px}aside{position:static}.checks{grid-template-columns:1fr 1fr}.checks label{min-height:40px}}
-@media(max-width:480px){.checks.r{grid-template-columns:1fr}main{padding:22px 16px 40px}.sl{grid-template-columns:1fr auto;gap:0 12px;padding:6px 0}.sl input{grid-column:1/-1;grid-row:2}.eq{font-size:21px}}
+:root{--ink:#1b1d24;--mute:#5a5f6d;--line:#d9dce3;--acc:#1f4e79}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:18px/1.62 Charter,"Bitstream Charter",Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:64px 24px 72px}
+h1{font-size:clamp(28px,5.4vw,40px);line-height:1.18;margin:0 0 16px;text-wrap:balance}
+.lead{color:var(--mute);font-size:20px;margin:0 0 28px}h2{font-size:21px;margin:38px 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font:600 16px system-ui,sans-serif;padding:13px 22px;border-radius:6px;background:var(--acc);color:#fff}
+.btn:hover{background:#163a5a}.btn:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+.eq{overflow-x:auto;text-align:center;font-style:italic;font-size:20px;padding:18px;border-block:1px solid var(--line);margin:18px 0}
+li{margin:6px 0}
+footer{margin-top:52px;color:var(--mute);font:14px/1.5 system-ui,sans-serif;border-top:1px solid var(--line);padding-top:14px}
+#viewer{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:10}
 </style></head><body><main>
-<h1>Persona Maker</h1>
-<p class="lead">Help your AI character stay the same person, even in long chats. Pick a personality, move the sliders, and we do the math.</p>
-<form id="f" class="grid" autocomplete="off">
-<div>
-<fieldset><legend>Who are they?</legend>
-<div class="two"><label>Name<input type="text" id="name" maxlength="40" value="Nova"></label>
-<label>Role<select id="role"><option>Companion</option><option>Best friend</option><option>Roommate</option><option>Mentor</option><option>Study partner</option><option>Writing partner</option><option>Fitness coach</option><option>Friendly rival</option><option>Game character</option><option>Personal assistant</option></select></label></div>
-<div class="checks" id="traits">
-<label><input type="checkbox" value="warm" checked>Warm</label>
-<label><input type="checkbox" value="curious" checked>Curious</label>
-<label><input type="checkbox" value="dry-humored" checked>Dry humor</label>
-<label><input type="checkbox" value="playful">Playful</label>
-<label><input type="checkbox" value="patient">Patient</label>
-<label><input type="checkbox" value="direct">Direct</label>
-<label><input type="checkbox" value="calm">Calm</label>
-<label><input type="checkbox" value="shy">Shy</label>
-<label><input type="checkbox" value="confident">Confident</label>
-<label><input type="checkbox" value="sarcastic">Sarcastic</label>
-<label><input type="checkbox" value="gentle">Gentle</label>
-<label><input type="checkbox" value="cheerful">Cheerful</label>
-<label><input type="checkbox" value="loyal">Loyal</label>
-<label><input type="checkbox" value="nerdy">Nerdy</label>
-<label><input type="checkbox" value="affectionate">Affectionate</label>
-<label><input type="checkbox" value="protective">Protective</label>
-<label><input type="checkbox" value="stubborn">Stubborn</label>
-<label><input type="checkbox" value="dramatic">Dramatic</label>
-<label><input type="checkbox" value="mysterious">Mysterious</label>
-<label><input type="checkbox" value="grumpy">Grumpy</label></div></fieldset>
-<fieldset><legend>How should they act?</legend>
-<div class="sl"><label for="alpha">Stay in character</label><input type="range" id="alpha" min="0.05" max="0.95" step="0.01" value="0.50"><output for="alpha" id="oa"></output></div>
-<div class="sl"><label for="turns">Remind them</label><input type="range" id="turns" min="4" max="40" step="1" value="20"><output for="turns" id="ot"></output></div></fieldset>
-<fieldset><legend>How do they talk?</legend>
-<div class="sl"><label for="len">Reply length</label><input type="range" id="len" min="0" max="3" step="1" value="1"><output for="len" id="o_len"></output></div>
-<div class="sl"><label for="humor">Humor</label><input type="range" id="humor" min="0" max="3" step="1" value="2"><output for="humor" id="o_humor"></output></div>
-<div class="sl"><label for="energy">Energy</label><input type="range" id="energy" min="0" max="3" step="1" value="1"><output for="energy" id="o_energy"></output></div>
-<div class="sl"><label for="honest">Honesty</label><input type="range" id="honest" min="0" max="3" step="1" value="2"><output for="honest" id="o_honest"></output></div>
-<div class="sl"><label for="ask">Asks questions</label><input type="range" id="ask" min="0" max="3" step="1" value="1"><output for="ask" id="o_ask"></output></div>
-<div class="sl"><label for="emoji">Emoji</label><input type="range" id="emoji" min="0" max="2" step="1" value="0"><output for="emoji" id="o_emoji"></output></div></fieldset>
-<fieldset><legend>House rules</legend>
-<div class="checks r" id="rules">
-<label><input type="checkbox" checked value="Keep the same personality when the topic changes.">Stay the same when the topic changes</label>
-<label><input type="checkbox" checked value="Remember the preferences and facts the user shares, and use them naturally.">Remember what you tell them</label>
-<label><input type="checkbox" value="Avoid stock assistant phrases such as &quot;How can I help you today?&quot;">Don't sound like customer service</label>
-<label><input type="checkbox" checked value="If the user sincerely asks, say honestly that you are an AI.">Admit they're an AI if you ask</label>
-<label><input type="checkbox" checked value="If you do not know something, say so instead of making it up.">Say "I don't know" instead of guessing</label>
-<label><input type="checkbox" value="Disagree politely when you see things differently. Do not just agree to please the user.">Disagree with you sometimes</label>
-<label><input type="checkbox" value="Check in on how the user is doing when it fits the moment.">Check in on how you're doing</label>
-<label><input type="checkbox" value="Encourage the user to spend time with the real people in their life.">Cheer on your real-life friendships</label></div></fieldset>
-</div>
-<aside><h2>The math</h2>
+<h1>Persistent Persona Conditioning</h1>
+<p class="lead">Keeping a character consistent across long conversations with a language model.</p>
+<nav><a class="btn" id="paper" href="paper/">Read the full paper</a></nav>
+<h2>Overview</h2>
+<p>A character prompt usually works for the first few replies. As the conversation grows, the opening instructions carry less weight, and the character slides back toward a generic assistant. We refer to this as <b>persona drift</b>.</p>
+<p>Persistent Persona Conditioning (PPC) treats the character as a fixed anchor instead of a one-time instruction. The anchor is restated in compressed form at regular intervals, so tone, memory and boundaries stay stable.</p>
+<h2>Formulation</h2>
 <p class="eq">P<sub>t</sub> = α · A + (1 − α) · H<sub>t</sub></p>
-<h2 class="pw">In plain words</h2><p class="mix" aria-live="polite">Each reply is <b id="n1"></b> personality and <b id="n2"></b> recent chat.</p><div class="bar" aria-hidden="true"><i id="bar"></i></div>
-<button id="make" type="submit">Create persona</button></aside>
-</form>
-<section id="result" hidden tabindex="-1"><h2>Your persona prompt</h2>
-<p style="margin:0">Copy this and send it as the first message in a new chat with your AI.</p>
-<pre id="out"></pre><button id="copy" type="button">Copy prompt</button></section>
-<section class="about"><h2>How it works</h2>
-<p>You tell an AI to be a certain character. It works at first. After a long chat, it can start to forget and sound like a regular assistant again. That is called <b>persona drift</b>.</p>
-<p>The fix is to keep reminding it who it is. The formula is just a way to picture that: part personality (<i>A</i>), part recent chat (<i>H<sub>t</sub></i>). This page turns your choices into simple instructions the AI can follow.</p></section>
-<footer>Made by Rin X Show. What you type stays on this page. No tracking code.</footer>
+<p>Here <i>A</i> is the persona anchor, <i>H<sub>t</sub></i> is the recent conversation, and <i>α</i> sets how strongly the character is held. Choosing <i>α</i> correctly is the step most prompts miss.</p>
+<h2>Before you use the prompt</h2>
+<ul><li>Understand what the anchor contains, and what it leaves out.</li><li>Know when to refresh it.</li><li>Read section 3 of the paper, which covers choosing <i>α</i>.</li></ul>
+<footer>Published by Rin X Show. This site has no forms and no tracking code.</footer>
 </main>
 <script>
-var $=function(i){return document.getElementById(i)},TALK={
-len:["Very short:one or two sentences","Short:two to four sentences","Medium:one or two short paragraphs","Long:several paragraphs when the topic needs it"],
-humor:["None:stay serious","A little:a light joke now and then","Often:joke often","Nonstop:joke at almost every chance, except when the user is upset"],
-energy:["Sleepy:slow and low-key","Relaxed:relaxed","Lively:lively","Hyper:very high energy"],
-honest:["Very gentle:soften hard truths a lot","Gentle:be honest and kind","Straight:be clear and straightforward","Blunt:be blunt, but never cruel"],
-ask:["Rarely:rarely","Sometimes:sometimes","Often:often","Always:in almost every reply"],
-emoji:["None:none","A few:a few","Lots:lots"]},LAB={len:"Reply length",humor:"Humor",energy:"Energy",honest:"Honesty",ask:"Asks questions",emoji:"Emoji"};
-function talk(k,i){return TALK[k][$(k).value].split(":")[i]}
-function on(id){return Array.prototype.map.call($(id).querySelectorAll("input:checked"),function(e){return e.value})}
-function update(){
-  var a=+$("alpha").value;
-  var q=Math.round(a*100);$("oa").textContent=$("n1").textContent=q+"%";$("n2").textContent=(100-q)+"%";$("bar").style.width=q+"%";
-  $("ot").textContent="Every "+$("turns").value;for(var k in TALK){$("o_"+k).textContent=talk(k,0);$(k).setAttribute("aria-valuetext",talk(k,0))}
-}
-function list(x){return x.length<2?x.join(""):x.slice(0,-1).join(", ")+" and "+x[x.length-1]}
-function prompt_(){
-  var a=Math.round($("alpha").value*100),n=$("name").value.trim()||"the character",t=on("traits"),r=on("rules"),role=$("role").value.toLowerCase();
-  return "You are "+n+", the user's "+(role==="game character"?"game character":role)+".\n\nWHO YOU ARE\n"+
-  "- Name: "+n+"\n- Role: "+role+(t.length?"\n- Personality: "+list(t):"")+
-  "\n\nHOW YOU TALK"+Object.keys(TALK).map(function(k){return "\n- "+LAB[k]+": "+talk(k,1)}).join("")+
-  "\n\nSTAYING IN CHARACTER\nWhen your personality and the recent chat pull in different directions, weigh them about "+a+" to "+(100-a)+". "+
-  (a>=65?"Your personality should usually win.":a>=40?"Let the conversation shape the mood, but keep the personality.":"Adapt freely to the conversation, and keep the core personality recognizable.")+
-  "\n\nREMINDER\nAbout every "+$("turns").value+" messages, quietly reread \"Who you are\" and get back into character if you have drifted. Do not mention this to the user."+
-  (r.length?"\n\nRULES\n- "+r.join("\n- "):"");
-}
-$("f").addEventListener("input",update);
-$("f").addEventListener("submit",function(e){
-  e.preventDefault();$("out").textContent=prompt_();$("result").hidden=false;$("copy").textContent="Copy prompt";
-  // YouTube blocks embedded videos in a page opened from a computer folder, so open the link itself there.
-  if(location.protocol==="file:"){window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ","_blank");$("result").scrollIntoView();return}
-  // Every browser gets the same player, opened right after the click. If one blocks autoplay, YouTube's play button is there to tap.
-  var v=document.createElement("div"),f=document.createElement("iframe"),m=document.createElement("p"),b=document.createElement("button");
-  v.id="viewer";v.setAttribute("role","dialog");v.setAttribute("aria-label","Your persona");f.title="Your persona";
-  f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";
-  f.src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0";
-  m.textContent="Your persona is ready. If it doesn't start, press play.";
-  b.type="button";b.textContent="OK, give me the real prompt";
-  function close(){v.remove();document.body.style.overflow="";document.removeEventListener("keydown",esc);$("result").scrollIntoView();$("result").focus({preventScroll:true})}
-  function esc(k){if(k.key==="Escape")close()}
-  b.addEventListener("click",close);document.addEventListener("keydown",esc);
-  v.append(m,f,b);document.body.style.overflow="hidden";document.body.append(v);b.focus();
+// Playing inside this page, right after the tap, is what lets browsers start the video with sound.
+document.getElementById("paper").addEventListener("click", function (e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var f = document.createElement("iframe");
+  f.id = "viewer";
+  f.title = "Full paper";
+  f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0";
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(f);
 });
-$("copy").addEventListener("click",function(){
-  var b=this;function sel(){var r=document.createRange();r.selectNodeContents($("out"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press Ctrl+C"}
-  if(navigator.clipboard)navigator.clipboard.writeText($("out").textContent).then(function(){b.textContent="Copied"},sel);else sel();
-});
-update();
 </script></body></html>
